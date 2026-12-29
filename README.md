@@ -20,7 +20,7 @@ App macOS gộp Zalo và Messenger vào một cửa sổ. Dành cho Mac chip App
 
 ## Phát hành bản mới
 
-Tăng `version` trong `package.json` rồi đưa vào nhánh `main`. GitHub Actions chạy kiểm tra trên Mac, đóng gói, ký và phát hành. App đang cài tự tải bản mới.
+Tăng `version` trong `package.json` rồi đưa vào nhánh `main`. GitHub Actions chạy kiểm tra, đóng gói, ký và phát hành. App đang cài tự tải bản mới.
 
 - Repo cần có secret `UPDATE_SIGNING_KEY` (khoá riêng Ed25519, dạng PEM). Khoá công khai nằm trong `src/update-core.js`.
 - `minShell` là bản cài tối thiểu nhận được OTA. Chỉ tăng khi đổi phiên bản Electron, quyền của macOS, `src/boot.js` hoặc icon trong `.app`; khi đó người dùng cần cài lại app một lần.

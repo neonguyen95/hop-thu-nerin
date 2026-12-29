@@ -1,0 +1,59 @@
+name: Phát hành
+# Mỗi lần nhánh main có số phiên bản mới trong package.json, tự kiểm tra, đóng gói, ký và phát hành.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "phat-hanh-${{ github.ref }}" }
+jobs:
+  build:
+    runs-on: macos-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - run: npm ci && npx install-electron
+      - run: npm test
+      - run: npm run build
+      - run: codesign --verify --deep --strict dist/HopThu-darwin-arm64/HopThu.app
+      - run: node test/smoke-mac.mjs
+      - run: ditto -c -k --keepParent dist/HopThu-darwin-arm64/HopThu.app dist/HopThu-mac-arm64.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: anh-chup, path: dist/shots, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: dist/HopThu-mac-arm64.zip }
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: v${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: exists
+        run: if gh release view "$TAG" >/dev/null 2>&1; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: ${{ !steps.exists.outputs.skip }}
+        with: { node-version: 22 }
+      - if: ${{ !steps.exists.outputs.skip }}
+        run: npm ci && npm run bundle
+      - if: ${{ !steps.exists.outputs.skip }}
+        run: node scripts/make-update.mjs
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+      - uses: actions/download-artifact@v4
+        if: ${{ !steps.exists.outputs.skip }}
+        with: { name: app, path: dist }
+      - if: ${{ !steps.exists.outputs.skip }}
+        run: gh release create "$TAG" dist/HopThu-mac-arm64.zip dist/update/update.json dist/update/update.bin --target "$GITHUB_SHA" --title "Hộp Thư Nerin ${TAG#v}" --generate-notes

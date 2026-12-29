@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'">
+<title>Hộp Thư Nerin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="rail" aria-label="Điều hướng">
+  <svg id="logo" viewBox="0 0 606 498" role="img" aria-label="Nerin"><path class="a" d="M0 0h133l229 498H240zM247 0h131l228 470v28H482zM414 0h192v415l-87-183V97h-57z"/><path class="b" d="m245 2 125 260-8 233-119-259z"/></svg>
+  <div id="channels"></div>
+  <div id="tools">
+    <button class="orb" id="split" title="Chia đôi (⌘D)" aria-label="Chia đôi Zalo và Messenger"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M12 5v14"/></svg></button>
+    <button class="orb" id="dnd" title="Không làm phiền" aria-label="Không làm phiền"><svg viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg></button>
+    <button class="orb" id="themes" title="Kho giao diện (⌘T)" aria-label="Kho giao diện"><svg viewBox="0 0 24 24"><path d="M12 3.5s6 6.1 6 10.4a6 6 0 0 1-12 0C6 9.6 12 3.5 12 3.5Z"/><path d="M12 16.8a2.9 2.9 0 0 0 2.9-2.9"/></svg></button>
+    <button class="orb" id="settings" title="Cài đặt (⌘,)" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><path d="M4 8h8M17 8h3M4 16h3M12 16h8"/><circle cx="14.5" cy="8" r="2.5"/><circle cx="9.5" cy="16" r="2.5"/></svg></button>
+  </div>
+</nav>
+<header id="heads"></header>
+<main id="stage"></main>
+<div id="message" role="status" hidden><span></span><button hidden></button></div>
+<script src="app.js"></script>
+</body>
+</html>

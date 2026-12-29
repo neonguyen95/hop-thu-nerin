@@ -1,0 +1,24 @@
+{
+  "name": "hop-thu",
+  "productName": "HopThu",
+  "version": "1.1.0",
+  "minShell": "1.1.0",
+  "description": "Hộp thư Zalo và Messenger cho macOS",
+  "main": "src/boot.js",
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "start": "npm run bundle && electron .",
+    "test": "npm run bundle && node --test \"test/*.test.js\"",
+    "build": "npm run bundle && node scripts/build.mjs",
+    "setup": "npm install && install-electron"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "darkreader": "^4.9.135",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

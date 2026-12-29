@@ -1,0 +1,22 @@
+name: Thử trên Mac
+# Mở app trên máy Mac thật và chụp màn hình. Không chặn phát hành vì GitHub hay thiếu máy Mac.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+      - run: codesign --verify --deep --strict dist/HopThu-darwin-arm64/HopThu.app
+      - run: node test/smoke-mac.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: anh-chup, path: dist/shots, if-no-files-found: ignore }
